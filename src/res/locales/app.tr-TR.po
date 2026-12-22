@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: kiwiirc\n"
 "Language-Team: Turkish\n"
 "Language: tr_TR\n"
-"PO-Revision-Date: 2026-03-06 18:08\n"
+"PO-Revision-Date: 2026-12-22 16:51\n"
 
 #: Start
 msgid "start_button"
@@ -397,7 +397,7 @@ msgstr "Okunmamış mesaj sayısını gizle"
 
 #: Operator tools
 msgid "operator_tools"
-msgstr "Operatör araçları"
+msgstr "Operatör Araçları"
 
 #: Default ban mask
 msgid "settings_default_ban_mask"
