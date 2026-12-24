@@ -58,6 +58,7 @@
             <tabbed-tab :header="$t('access')" name="access">
                 <div class="kiwi-sidebar-settings">
                     <a
+                        v-if="accessLists.banlist"
                         :class="{
                             'kiwi-sidebar-accesstab--active': accessTab === 'banlist',
                         }"
@@ -67,6 +68,27 @@
                         {{ $t('banned') }}
                     </a>
                     <a
+                        v-if="accessLists.filterlist"
+                        :class="{
+                            'kiwi-sidebar-accesstab--active': accessTab === 'filterlist',
+                        }"
+                        class="u-link kiwi-sidebar-accesstab"
+                        @click="accessTab = 'filterlist'"
+                    >
+                        {{ $t('filters') }}
+                    </a>
+                    <a
+                        v-if="accessLists.exceptlist"
+                        :class="{
+                            'kiwi-sidebar-accesstab--active': accessTab === 'exceptlist',
+                        }"
+                        class="u-link kiwi-sidebar-accesstab"
+                        @click="accessTab = 'exceptlist'"
+                    >
+                        {{ $t('excepts') }}
+                    </a>
+                    <a
+                        v-if="accessLists.invitelist"
                         :class="{
                             'kiwi-sidebar-accesstab--active': accessTab === 'invitelist',
                         }"
@@ -76,6 +98,8 @@
                         {{ $t('invited') }}
                     </a>
                     <channel-banlist v-if="accessTab === 'banlist'" :buffer="buffer" />
+                    <channel-filterlist v-if="accessTab === 'filterlist'" :buffer="buffer" />
+                    <channel-exceptlist v-if="accessTab === 'exceptlist'" :buffer="buffer" />
                     <channel-invitelist v-if="accessTab === 'invitelist'" :buffer="buffer" />
                 </div>
             </tabbed-tab>
@@ -107,8 +131,11 @@
 
 import GlobalApi from '@/libs/GlobalApi';
 
+import * as ChannelModeSupport from '@/helpers/ChannelModeSupport';
 import ChannelInfo from './ChannelInfo';
 import ChannelBanlist from './ChannelBanlist';
+import ChannelFilterlist from './ChannelFilterlist';
+import ChannelExceptlist from './ChannelExceptlist';
 import ChannelInvitelist from './ChannelInvitelist';
 import BufferSettings from './BufferSettings';
 
@@ -128,6 +155,8 @@ export default {
     components: {
         ChannelInfo,
         ChannelBanlist,
+        ChannelFilterlist,
+        ChannelExceptlist,
         ChannelInvitelist,
         BufferSettings,
     },
@@ -148,6 +177,23 @@ export default {
         settingShareTyping: generateComputedSetting('share_typing'),
         areWeAnOp() {
             return this.buffer.isUserAnOp(this.buffer.getNetwork().nick);
+        },
+        accessLists() {
+            return ChannelModeSupport.accessLists(this.buffer.getNetwork());
+        },
+        availableAccessTabs() {
+            return ['banlist', 'filterlist', 'exceptlist', 'invitelist']
+                .filter((name) => this.accessLists[name]);
+        },
+    },
+    watch: {
+        availableAccessTabs: {
+            immediate: true,
+            handler(tabs) {
+                if (tabs.indexOf(this.accessTab) === -1 && tabs.length) {
+                    this.accessTab = tabs[0];
+                }
+            },
         },
     },
 };

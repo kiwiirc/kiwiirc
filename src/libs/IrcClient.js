@@ -136,7 +136,135 @@ export function create(state, network) {
         }
     });
 
+    // List mode +e (ban exceptions). irc-framework parses the numerics
+    // but does not expose a request helper the way it does for +b and +I.
+    function exceptModeLetter(client) {
+        const excepts = client.network.supports('EXCEPTS');
+        if (typeof excepts === 'string' && excepts) {
+            return excepts;
+        }
+        return 'e';
+    }
+
+    ircClient.exceptModeLetter = function exceptModeLetterMethod() {
+        return exceptModeLetter(this);
+    };
+
+    ircClient.exceptList = function exceptList(channel, cb) {
+        const client = this;
+        const mode = exceptModeLetter(client);
+
+        function onExceptList(event) {
+            if (client.caseCompare(event.channel, channel)) {
+                client.removeListener('exceptlist', onExceptList);
+                if (typeof cb === 'function') {
+                    cb(event);
+                }
+            }
+        }
+
+        client.on('exceptlist', onExceptList);
+        client.raw(['MODE', channel, mode]);
+    };
+
+    ircClient.addExcept = function addExcept(channel, mask) {
+        const mode = exceptModeLetter(this);
+        this.raw(['MODE', channel, '+' + mode, mask]);
+    };
+
+    ircClient.removeExcept = function removeExcept(channel, mask) {
+        const mode = exceptModeLetter(this);
+        this.raw(['MODE', channel, '-' + mode, mask]);
+    };
+
+    // InspIRCd list mode +g (chanfilter). Numerics 941/940 are parsed in clientMiddleware.
+    ircClient.filterList = function filterList(channel, cb) {
+        const client = this;
+        if (client.kiwiFilterLists) {
+            client.kiwiFilterLists.delete(String(channel).toLowerCase());
+        }
+
+        function onFilterList(event) {
+            if (client.caseCompare(event.channel, channel)) {
+                client.removeListener('filterlist', onFilterList);
+                if (typeof cb === 'function') {
+                    cb(event);
+                }
+            }
+        }
+
+        client.on('filterlist', onFilterList);
+        client.raw(['MODE', channel, 'g']);
+    };
+
+    ircClient.addFilter = function addFilter(channel, mask) {
+        this.raw(['MODE', channel, '+g', mask]);
+    };
+
+    ircClient.removeFilter = function removeFilter(channel, mask) {
+        this.raw(['MODE', channel, '-g', mask]);
+    };
+
     return ircClient;
+}
+
+function handleChanfilterNumeric(client, event, state, network, eventTime, serverTime) {
+    if (!client.kiwiFilterLists) {
+        client.kiwiFilterLists = new Map();
+    }
+
+    const channel = event.params[1];
+    if (!channel) {
+        return;
+    }
+
+    const lists = client.kiwiFilterLists;
+    const key = String(channel).toLowerCase();
+
+    if (event.command === '941') {
+        let entries = lists.get(key);
+        if (!entries) {
+            entries = [];
+            lists.set(key, entries);
+        }
+        entries.push({
+            channel,
+            filter: event.params[2] || '',
+            filter_by: event.params[3] || '',
+            filter_at: parseInt(event.params[4], 10) || 0,
+        });
+        return;
+    }
+
+    const filters = lists.get(key) || [];
+    lists.delete(key);
+    client.emit('filterlist', { channel, filters });
+
+    const buffer = state.getBufferByName(network.id, channel);
+    if (!buffer || !buffer.flags.requested_filterlist) {
+        return;
+    }
+
+    let filterText = '\x02' + TextFormatting.t('filters') + ' [+g]\x02\n';
+    if (!filters.length) {
+        filterText += TextFormatting.t('filters_nobody');
+    } else {
+        filters.forEach((entry) => {
+            const dateStr = entry.filter_at
+                ? (new Date(entry.filter_at * 1000)).toLocaleDateString()
+                : '';
+            filterText += `${entry.filter} [\x1d${entry.filter_by}, ${dateStr}\x1d]\n`;
+        });
+    }
+
+    state.addMessage(buffer, {
+        time: eventTime,
+        server_time: serverTime,
+        nick: '',
+        message: filterText,
+        type: 'filterlist',
+    });
+    buffer.flag('requested_filterlist', false);
 }
 
 function clientMiddleware(state, network) {
@@ -303,6 +431,25 @@ function clientMiddleware(state, network) {
             if (client.network.name !== 'Network' && !network.connection.bncnetid) {
                 network.name = client.network.name;
             }
+
+            const chanmodes = client.network.options.CHANMODES;
+            if (Array.isArray(chanmodes)) {
+                network.server_modes = chanmodes.slice();
+            }
+            network.excepts_token = client.network.supports('EXCEPTS') || '';
+            network.invex_token = client.network.supports('INVEX') || '';
+        }
+
+        // InspIRCd chanfilter (+g). 941 is one entry, 940 ends the list.
+        // Other IRCds do not use these numerics for a channel filter list.
+        if (
+            command === 'unknown command'
+            && (event.command === '941' || event.command === '940')
+            && String(network.ircd || '').toLowerCase().indexOf('inspircd') !== -1
+        ) {
+            handleChanfilterNumeric(client, event, state, network, eventTime, serverTime);
+            next();
+            return;
         }
 
         // Show unhandled data from the server in the servers tab
@@ -1370,6 +1517,42 @@ function clientMiddleware(state, network) {
 
                 if (buffer) {
                     buffer.flag('requested_invitelist', false);
+                }
+            }
+        }
+
+        if (command === 'exceptlist') {
+            let buffer = state.getBufferByName(networkid, event.channel);
+            let serverBuffer = network.serverBuffer();
+            let targetBuffer = buffer || serverBuffer;
+
+            if (!buffer || buffer.flags.requested_exceptlist) {
+                let exceptText = '\x02';
+
+                if (targetBuffer === serverBuffer) {
+                    exceptText += event.channel + '  ';
+                }
+                exceptText += TextFormatting.t('excepts') + ' [+e]\x02\n';
+
+                if (!event.excepts || event.excepts.length === 0) {
+                    exceptText += TextFormatting.t('excepts_nobody');
+                } else {
+                    _.each(event.excepts, (except) => {
+                        let dateStr = (new Date(except.except_at * 1000)).toLocaleDateString();
+                        exceptText += `${except.except} [\x1d${except.except_by}, ${dateStr}\x1d]\n`;
+                    });
+                }
+
+                state.addMessage(targetBuffer, {
+                    time: eventTime,
+                    server_time: serverTime,
+                    nick: '',
+                    message: exceptText,
+                    type: 'exceptlist',
+                });
+
+                if (buffer) {
+                    buffer.flag('requested_exceptlist', false);
                 }
             }
         }

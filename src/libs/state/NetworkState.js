@@ -24,6 +24,11 @@ export default class NetworkState {
         this.channel_list_state = '';
         // The IRCd type as mentioned in the 002 numeric
         this.ircd = '';
+        // CHANMODES groups from numeric 005. Null until the server sends them.
+        this.server_modes = null;
+        // EXCEPTS / INVEX tokens from numeric 005. Empty until advertised.
+        this.excepts_token = '';
+        this.invex_token = '';
         this.connection = {
             server: '',
             port: 6667,

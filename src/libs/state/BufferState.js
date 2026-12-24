@@ -33,6 +33,8 @@ export default class BufferState {
             requested_modes: false,
             requested_banlist: false,
             requested_invitelist: false,
+            requested_exceptlist: false,
+            requested_filterlist: false,
             is_visible: false,
             is_requesting_chathistory: false,
         };

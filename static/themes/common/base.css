@@ -382,6 +382,10 @@
     border-bottom-color: var(--comp-border);
 }
 
+.kiwi-banlist-filter {
+    border-bottom-color: var(--brand-midtone);
+}
+
 .kiwi-sidebar-settings-access-actions:hover {
     background-color: var(--brand-error);
     color: var(--brand-default-bg);
