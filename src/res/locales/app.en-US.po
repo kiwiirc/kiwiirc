@@ -455,6 +455,22 @@ msgstr "Nobody is banned!"
 msgid "bans_add_ban"
 msgstr "Add ban"
 
+#: Date
+msgid "bans_date"
+msgstr "Date"
+
+#: Filter banned users
+msgid "filter_bans"
+msgstr "Filter banned users"
+
+#: {{count}} ban
+msgid "bans_count"
+msgstr "{{count}} ban"
+
+#: {{count}} bans
+msgid "bans_count_plural"
+msgstr "{{count}} bans"
+
 #: Refresh invite list
 msgid "invites_refresh"
 msgstr "Refresh invite list"
@@ -530,6 +546,150 @@ msgstr "Only moderators can change the topic"
 #: Block messages from outside this channel
 msgid "channel_external"
 msgstr "Block messages from outside this channel"
+
+#: Exceptions
+msgid "excepts"
+msgstr "Exceptions"
+
+#: Refresh exception list
+msgid "excepts_refresh"
+msgstr "Refresh exception list"
+
+#: Exception
+msgid "excepts_user"
+msgstr "Exception"
+
+#: Added by
+msgid "excepts_by"
+msgstr "Added by"
+
+#: Refreshing exception list...
+msgid "excepts_refreshing"
+msgstr "Refreshing exception list..."
+
+#: No exceptions.
+msgid "excepts_nobody"
+msgstr "No exceptions."
+
+#: Add exception
+msgid "excepts_add"
+msgstr "Add exception"
+
+#: Date
+msgid "excepts_date"
+msgstr "Date"
+
+#: Filter exceptions
+msgid "filter_excepts"
+msgstr "Filter exceptions"
+
+#: {{count}} exception
+msgid "excepts_count"
+msgstr "{{count}} exception"
+
+#: {{count}} exceptions
+msgid "excepts_count_plural"
+msgstr "{{count}} exceptions"
+
+#: Filters
+msgid "filters"
+msgstr "Filters"
+
+#: Refresh filter list
+msgid "filters_refresh"
+msgstr "Refresh filter list"
+
+#: Pattern
+msgid "filters_mask"
+msgstr "Pattern"
+
+#: Added by
+msgid "filters_by"
+msgstr "Added by"
+
+#: Refreshing filter list...
+msgid "filters_refreshing"
+msgstr "Refreshing filter list..."
+
+#: No filters.
+msgid "filters_nobody"
+msgstr "No filters."
+
+#: Add filter
+msgid "filters_add"
+msgstr "Add filter"
+
+#: Date
+msgid "filters_date"
+msgstr "Date"
+
+#: Filter patterns
+msgid "filter_filters"
+msgstr "Filter patterns"
+
+#: {{count}} filter
+msgid "filters_count"
+msgstr "{{count}} filter"
+
+#: {{count}} filters
+msgid "filters_count_plural"
+msgstr "{{count}} filters"
+
+#: Block colours
+msgid "channel_mode_nocolor"
+msgstr "Block colours"
+
+#: Strip colours
+msgid "channel_mode_stripcolor"
+msgstr "Strip colours"
+
+#: Block notices
+msgid "channel_mode_nonotice"
+msgstr "Block notices"
+
+#: Only registered users may speak
+msgid "channel_mode_regonlyspeak"
+msgstr "Only registered users may speak"
+
+#: Block nickname changes
+msgid "channel_mode_nonick"
+msgstr "Block nickname changes"
+
+#: Hide joins until the user speaks
+msgid "channel_mode_delayjoin"
+msgstr "Hide joins until the user speaks"
+
+#: History on join
+msgid "channel_mode_history"
+msgstr "History on join"
+
+#: Lines
+msgid "channel_mode_history_lines"
+msgstr "Lines"
+
+#: Duration
+msgid "channel_mode_history_time"
+msgstr "Duration"
+
+#: Apply
+msgid "channel_mode_history_apply"
+msgstr "Apply"
+
+#: Example: 20 lines over 20m, 1h or 1d. Leave empty to remove it.
+msgid "channel_mode_history_hint"
+msgstr "Example: 20 lines over 20m, 1h or 1d. Leave empty to remove it."
+
+#: Only registered users may join
+msgid "channel_mode_regonly"
+msgstr "Only registered users may join"
+
+#: Secure connection required
+msgid "channel_mode_ssl"
+msgstr "Secure connection required"
+
+#: User limit
+msgid "channel_mode_limit"
+msgstr "User limit"
 
 #: Click the refresh button to update the channel list
 msgid "channel_list_fetch"

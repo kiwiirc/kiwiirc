@@ -738,10 +738,13 @@ inputCommands.mode = function inputCommandMode(event, command, line, context) {
         // parts[1] = optional mode arguments
 
         // If we're asking for a ban or invite list, show the response in the active channel
-        if (['+b', '+I'].includes(parts[0]) && !parts[1]) {
-            let flagKey = (parts[0] === '+b')
-                ? 'requested_banlist'
-                : 'requested_invitelist';
+        if (['+b', '+e', '+g', '+I'].includes(parts[0]) && !parts[1]) {
+            let flagKey = {
+                '+b': 'requested_banlist',
+                '+e': 'requested_exceptlist',
+                '+g': 'requested_filterlist',
+                '+I': 'requested_invitelist',
+            }[parts[0]];
 
             buffer.flag(flagKey, true);
 

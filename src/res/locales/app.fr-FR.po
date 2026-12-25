@@ -61,7 +61,7 @@ msgstr "Banni(s)"
 
 #: Invited Users
 msgid "invited"
-msgstr "Utilisateurs invités"
+msgstr "Invités"
 
 #: Notifications
 msgid "notifications"
@@ -455,6 +455,22 @@ msgstr "Personne n'est banni !"
 msgid "bans_add_ban"
 msgstr "Ajouter un ban"
 
+#: Date
+msgid "bans_date"
+msgstr "Date"
+
+#: Filter banned users
+msgid "filter_bans"
+msgstr "Filtrer les utilisateurs bannis"
+
+#: {{count}} ban
+msgid "bans_count"
+msgstr "{{count}} ban"
+
+#: {{count}} bans
+msgid "bans_count_plural"
+msgstr "{{count}} bans"
+
 #: Refresh invite list
 msgid "invites_refresh"
 msgstr "Rafraichir la liste des invités"
@@ -530,6 +546,150 @@ msgstr "Seuls les modérateurs peuvent modifier le thème"
 #: Block messages from outside this channel
 msgid "channel_external"
 msgstr "Bloquer les messages envoyés depuis l'extérieur"
+
+#: Exceptions
+msgid "excepts"
+msgstr "Exceptions"
+
+#: Refresh exception list
+msgid "excepts_refresh"
+msgstr "Rafraichir la liste des exceptions"
+
+#: Exception
+msgid "excepts_user"
+msgstr "Exception"
+
+#: Added by
+msgid "excepts_by"
+msgstr "Ajoutée par"
+
+#: Refreshing exception list...
+msgid "excepts_refreshing"
+msgstr "Actualisation de la liste des exceptions..."
+
+#: No exceptions.
+msgid "excepts_nobody"
+msgstr "Aucune exception."
+
+#: Add exception
+msgid "excepts_add"
+msgstr "Ajouter une exception"
+
+#: Date
+msgid "excepts_date"
+msgstr "Date"
+
+#: Filter exceptions
+msgid "filter_excepts"
+msgstr "Filtrer les exceptions"
+
+#: {{count}} exception
+msgid "excepts_count"
+msgstr "{{count}} exception"
+
+#: {{count}} exceptions
+msgid "excepts_count_plural"
+msgstr "{{count}} exceptions"
+
+#: Filters
+msgid "filters"
+msgstr "Filtres"
+
+#: Refresh filter list
+msgid "filters_refresh"
+msgstr "Rafraichir la liste des filtres"
+
+#: Pattern
+msgid "filters_mask"
+msgstr "Motif"
+
+#: Added by
+msgid "filters_by"
+msgstr "Ajouté par"
+
+#: Refreshing filter list...
+msgid "filters_refreshing"
+msgstr "Actualisation de la liste des filtres..."
+
+#: No filters.
+msgid "filters_nobody"
+msgstr "Aucun filtre."
+
+#: Add filter
+msgid "filters_add"
+msgstr "Ajouter un filtre"
+
+#: Date
+msgid "filters_date"
+msgstr "Date"
+
+#: Filter patterns
+msgid "filter_filters"
+msgstr "Filtrer les motifs"
+
+#: {{count}} filter
+msgid "filters_count"
+msgstr "{{count}} filtre"
+
+#: {{count}} filters
+msgid "filters_count_plural"
+msgstr "{{count}} filtres"
+
+#: Block colours
+msgid "channel_mode_nocolor"
+msgstr "Interdire les couleurs"
+
+#: Strip colours
+msgid "channel_mode_stripcolor"
+msgstr "Retirer les couleurs"
+
+#: Block notices
+msgid "channel_mode_nonotice"
+msgstr "Interdire les notices"
+
+#: Only registered users may speak
+msgid "channel_mode_regonlyspeak"
+msgstr "Seuls les enregistrés peuvent parler"
+
+#: Block nickname changes
+msgid "channel_mode_nonick"
+msgstr "Interdire le changement de pseudo"
+
+#: Hide joins until the user speaks
+msgid "channel_mode_delayjoin"
+msgstr "Masquer les arrivées jusqu'au premier message"
+
+#: History on join
+msgid "channel_mode_history"
+msgstr "Historique à l'arrivée"
+
+#: Lines
+msgid "channel_mode_history_lines"
+msgstr "Lignes"
+
+#: Duration
+msgid "channel_mode_history_time"
+msgstr "Durée"
+
+#: Apply
+msgid "channel_mode_history_apply"
+msgstr "Appliquer"
+
+#: Example: 20 lines over 20m, 1h or 1d. Leave empty to remove it.
+msgid "channel_mode_history_hint"
+msgstr "Exemple : 20 lignes pendant 20m, 1h ou 1d. Laisser vide pour le retirer."
+
+#: Only registered users may join
+msgid "channel_mode_regonly"
+msgstr "Seuls les enregistrés peuvent entrer"
+
+#: Secure connection required
+msgid "channel_mode_ssl"
+msgstr "Connexion sécurisée obligatoire"
+
+#: User limit
+msgid "channel_mode_limit"
+msgstr "Limite de membres"
 
 #: Click the refresh button to update the channel list
 msgid "channel_list_fetch"
