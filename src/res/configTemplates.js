@@ -161,6 +161,13 @@ export const configTemplates = {
         embedly: {
             Key: '',
         },
+        linkPreview: {
+            // Read linked pages from the browser. Only some sites allow this, and it shows readers'
+            // IP addresses to every linked site. Embedly is used for all links when false
+            direct: true,
+            // Use Embedly for links which can't be previewed directly
+            embedlyFallback: true,
+        },
         /* eslint-disable quote-props */
         emojis: {
             '-___-': '1f611.png',

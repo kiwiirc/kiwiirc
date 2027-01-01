@@ -32,12 +32,14 @@
                 @setHeight="setHeight"
                 @setMaxHeight="setMaxHeight"
             />
-            <url-embed
+            <component
+                :is="useLinkPreview ? 'link-preview' : 'url-embed'"
                 v-else
                 :url="url"
                 :show-pin="showPin"
                 :iframe-sandbox-options="iframeSandboxOptions"
                 @close="$emit('close')"
+                @noCard="onNoCard"
                 @setHeight="setHeight"
                 @setMaxHeight="setMaxHeight"
             />
@@ -49,16 +51,19 @@
 'kiwi public';
 
 import _ from 'lodash';
+import LinkPreview from './LinkPreview.vue';
 import UrlEmbed from './UrlEmbed.vue';
 
 export default {
     components: {
+        LinkPreview,
         UrlEmbed,
     },
     props: ['url', 'component', 'componentProps', 'isIframe', 'showPin'],
     data() {
         return {
             debouncedUpdateEmbed: null,
+            urlWithoutCard: '',
         };
     },
     computed: {
@@ -80,6 +85,9 @@ export default {
             ];
 
             return options.join(' ');
+        },
+        useLinkPreview() {
+            return this.$state.setting('linkPreview.direct') && this.urlWithoutCard !== this.url;
         },
     },
     watch: {
@@ -113,6 +121,15 @@ export default {
 
             if (shouldEmit) {
                 this.emitEvent('updated');
+            }
+        },
+        onNoCard(url) {
+            if (this.$state.setting('linkPreview.embedlyFallback')) {
+                // Replaces the link preview with Embedly
+                this.urlWithoutCard = url;
+            } else if (this.showPin) {
+                // showPin is true when its an inline embed
+                this.$emit('close');
             }
         },
         emitEvent(type) {
